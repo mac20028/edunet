@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .highlight{
+            color: brown;
+        }
+    </style>
+</head>
+<body>
+    <div id="content">
+        <p id="message">click the button to change this message</p>
+    </div>
+    <button onclick="changemessage()">change message</button>
+    <button onclick="addnewelement()">add new element</button>
+    <script>
+        function changemessage(){
+            let messageElement=document.getElementById("message");
+            ///change the text content
+            messageElement.textContent="message changed using textcon";
+            ///change inner HTML
+            messageElement.innerHTML+="<br>Added using innerHTML";
+            ///apply styles
+            messageElement.style.color="blue";
+            messageElement.style.fontSize="1.2em";
+        }
+        function addnewelement(){
+            let contentdiv=document.querySelector("#content");
+            let newelement=document.createElement("p");
+            newelement.textContent="this is a new paragraph";
+            newelement.classList.add("highlight");
+            contentdiv.appendChild(newelement);
+        }
+    </script>
+</body>
+</html>
